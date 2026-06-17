@@ -1,3 +1,5 @@
+import { API_BASE } from './api-base';
+
 export interface Product {
   id: number;
   name: string;
@@ -9,8 +11,6 @@ export interface Product {
   category?: string;
   originalPrice?: number;
 }
-
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 export async function getProducts(): Promise<Product[]> {
   const res = await fetch(`${API_BASE}/api/products`);
